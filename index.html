@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- 3D background (filled by three-bg.js) -->
+  <div id="bg3d"></div>
+
+  <header class="site-header">
+    <div class="brand">🎓 Skill Portal</div>
+    <nav id="mainNav" class="main-nav"></nav>
+    <div class="header-buttons">
+      <button id="langBtn" type="button">ಕನ್ನಡ</button>
+      <button id="themeBtn" type="button">🌙</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <p>Skills for Everyone. Opportunities for Everyone.</p>
+    <p>© Skill Portal · Local use</p>
+  </footer>
+
+  <!-- Scripts: the order matters. Each file appears only once. -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/thumbs.js"></script>
+  <script src="js/sections/home.js"></script>
+  <script src="js/sections/register.js"></script>
+  <script src="js/sections/feedback.js"></script>
+  <script src="js/sections/dashboard.js"></script>
+  <script src="js/sections/admin.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/transitions.js"></script>
+  <script type="module" src="js/three-bg.js"></script>
+</body>
+</html>

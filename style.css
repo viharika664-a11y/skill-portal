@@ -1,0 +1,871 @@
+/* ===== Colours (light and dark themes) ===== */
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --accent: #16a34a;
+  --border: #e2e8f0;
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', 'Noto Sans Kannada', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+body.kn { font-family: 'Noto Sans Kannada', 'Poppins', sans-serif; }
+
+/* 3D canvas sits behind everything */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===== Header and navigation ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.ctrl {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 6px;
+  font: inherit;
+}
+
+#mainNav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;           /* scrolls sideways on phones */
+  padding: 4px 20px 12px;
+}
+
+#mainNav a {
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+#mainNav a.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ===== Layout ===== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+h2 { margin: 30px 0 14px; font-size: 1.4rem; }
+
+.page-head h1 { font-size: 1.8rem; margin-bottom: 12px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.muted { color: var(--muted); }
+
+/* ===== Hero (home banner) ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #16a34a);
+  box-shadow: var(--shadow);
+}
+
+.hero-text { flex: 1; min-width: 260px; }
+.hero h1 { font-size: 2rem; }
+.hero .motto { opacity: 0.9; margin: 6px 0 12px; }
+
+.logo-float {
+  font-size: 5rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.search { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+.search input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  font: inherit;
+  font-size: 1rem;
+}
+
+#searchResults { margin-top: 14px; color: #fff; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--primary);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.primary { background: var(--primary); color: #fff; }
+
+.small-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* ===== Cards with 3D tilt ===== */
+.card {
+  display: block;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  /* --rx and --ry are set by app.js when the mouse moves over the card */
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.2s ease;
+}
+
+.card h3 { color: var(--text); margin-bottom: 6px; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card p b { color: var(--text); }
+
+.quick { text-align: center; }
+.quick .icon { font-size: 2.2rem; }
+
+/* ===== Scroll-in animation ===== */
+/* 'translate' is a separate CSS property from 'transform', so it doesn't clash with the tilt */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.6s ease, translate 0.6s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ===== Lists and forms ===== */
+.list { list-style: none; }
+
+.list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.field {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.contact { display: block; max-width: 520px; }
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Phones ===== */
+@media (max-width: 640px) {
+  .hero { padding: 22px; }
+  .hero h1 { font-size: 1.5rem; }
+  .logo-float { font-size: 3.5rem; }
+}
+
+/* Users who turn off motion in their system settings see no animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =====================================================
+   STEP 1B: EXTRA 3D EFFECTS (paste at the bottom)
+   ===================================================== */
+
+/* Gives child elements real 3D depth */
+main { perspective: 1200px; }
+
+/* Glass-style header and cards: the 3D background shows through slightly */
+header {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+}
+
+.card,
+.list li {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ----- Tilt: lift on hover plus a light glare that follows the mouse ----- */
+.tilt {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.3s ease;
+}
+
+.tilt:hover {
+  box-shadow: 0 22px 45px rgba(37, 99, 235, 0.25);
+}
+
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 255, 255, 0.35), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tilt:hover::after { opacity: 1; }
+
+/* ----- Flip cards: click or tap to turn them over ----- */
+.flip {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;                  /* both faces share one cell, so the height matches */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, var(--card), var(--bg));
+}
+
+.flip-face h3 { margin-bottom: 6px; }
+.flip-face p { color: var(--muted); font-size: 0.95rem; }
+.flip-face b { color: var(--text); }
+
+.hint {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--primary);
+}
+
+/* ----- Scroll entrance: sections fold up into view ----- */
+.reveal {
+  opacity: 0;
+  translate: 0 50px;
+  rotate: x 25deg;
+  transform-origin: center bottom;
+  transition: opacity 0.7s ease, translate 0.7s ease, rotate 0.7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  translate: 0 0;
+  rotate: x 0deg;
+}
+
+/* ----- Hero: spinning logo and moving gradient ----- */
+.logo-float {
+  display: inline-block;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3));
+  animation: float-y 4s ease-in-out infinite, spin-y 10s linear infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+@keyframes spin-y {
+  from { rotate: y 0deg; }
+  to { rotate: y 360deg; }
+}
+
+.hero {
+  background-size: 200% 200%;
+  animation: hero-shift 10s ease infinite;
+}
+
+@keyframes hero-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ----- Buttons and menu: lift on hover ----- */
+.btn, .small-btn, .ctrl, #mainNav a {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover, .small-btn:hover, .ctrl:hover, #mainNav a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+}
+
+
+/* Small label showing the licence type of each link */
+.license {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+/* ---------- Registration & Login ---------- */
+.auth-card { max-width: 480px; margin: 20px auto; padding: 22px; }
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  background: #e9ecf5;
+  color: #333;
+}
+.auth-tab.active { background: #667eea; color: #fff; }
+.auth-form label { display: block; margin-bottom: 12px; font-weight: 600; font-size: 0.95rem; }
+.auth-form input,
+.auth-form select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+.auth-msg { min-height: 1.3em; font-weight: 600; }
+.auth-msg.ok { color: #2f9e44; }
+.auth-msg.bad { color: #e03131; }
+.auth-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.auth-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.auth-btn:hover { transform: translateY(-2px); }
+.auth-btn.ghost { background: #e9ecf5; color: #333; }
+body.dark .auth-tab { background: #2a2f45; color: #eee; }
+body.dark .auth-form input,
+body.dark .auth-form select { background: #1e2235; color: #eee; border-color: #444; }
+
+
+
+/* ---------- Announcements & Feedback ---------- */
+.fb-title { margin: 28px 0 12px; }
+.fb-notice { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: #e6f9ec; }
+.fb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.fb-card { padding: 18px; }
+.fb-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.fb-card p { margin: 6px 0; }
+.fb-meta { font-size: 0.85rem; opacity: 0.7; }
+.fb-card .auth-btn { margin: 6px 6px 0 0; padding: 8px 12px; font-size: 0.9rem; }
+.fb-reviewed { opacity: 0.65; }
+.fb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.fb-stat { padding: 16px; text-align: center; }
+.fb-stat strong { display: block; font-size: 1.6rem; }
+.fb-stat span { font-size: 0.9rem; opacity: 0.8; }
+.auth-card ul { padding-left: 20px; }
+.auth-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+body.dark .auth-form textarea { background: #1e2235; color: #eee; border-color: #444; }
+body.dark .fb-notice { background: #1d3a26; }
+
+/* ---------- User Dashboard ---------- */
+.db-hero { margin-bottom: 16px; }
+.db-profile p { margin: 8px 0; }
+
+/* ---------- Admin Dashboard ---------- */
+.ad-scroll { overflow-x: auto; }
+.ad-table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.ad-table th,
+.ad-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e3e6ef;
+}
+.ad-table th { font-weight: 700; }
+body.dark .ad-table th,
+body.dark .ad-table td { border-bottom-color: #3a3f58; }
+
+
+/* ---------- Design polish ---------- */
+/* To change the main colour, change the two --pz-accent lines below. */
+:root {
+  --pz-accent-1: #667eea;
+  --pz-accent-2: #764ba2;
+  --pz-radius: 16px;
+  --pz-shadow: 0 6px 20px rgba(30, 40, 90, 0.08);
+  --pz-shadow-hover: 0 14px 34px rgba(30, 40, 90, 0.16);
+}
+
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Section headings with a gradient colour and underline */
+.section-head {
+  margin-bottom: 22px;
+  animation: pzFadeUp 0.5s ease both;
+}
+.section-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--pz-accent-1), var(--pz-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-head::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pz-accent-1), var(--pz-accent-2));
+}
+
+/* Small headings inside sections get a coloured left bar */
+.fb-title {
+  margin: 30px 0 14px;
+  padding-left: 10px;
+  border-left: 4px solid var(--pz-accent-1);
+}
+
+/* Cards: softer corners, shadow that grows on hover */
+.card {
+  border-radius: var(--pz-radius);
+  box-shadow: var(--pz-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  box-shadow: var(--pz-shadow-hover);
+}
+.course-link .thumb {
+  border-radius: var(--pz-radius) var(--pz-radius) 0 0;
+}
+.course-body h3 {
+  margin: 0 0 6px;
+  color: inherit;
+}
+.course-grid {
+  gap: 20px;
+}
+
+/* Stat numbers use the accent colour */
+.fb-stat strong {
+  color: var(--pz-accent-2);
+}
+.fb-stat {
+  transition: transform 0.25s ease;
+}
+.fb-stat:hover {
+  transform: translateY(-4px);
+}
+
+/* Buttons: soft glow, press effect */
+.auth-btn {
+  box-shadow: 0 8px 18px rgba(102, 126, 234, 0.3);
+}
+.auth-btn:hover {
+  box-shadow: 0 12px 24px rgba(102, 126, 234, 0.4);
+}
+.auth-btn:active {
+  transform: scale(0.98);
+}
+.auth-btn.ghost {
+  box-shadow: none;
+}
+.auth-tab {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Form fields: highlight when you click in them */
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+  outline: none;
+  border-color: var(--pz-accent-1);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Keyboard focus outline, so you can see where you are when using the Tab key */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.6);
+  outline-offset: 3px;
+}
+
+/* Admin table: highlight a row when the mouse is over it */
+.ad-table tbody tr:hover {
+  background: rgba(102, 126, 234, 0.06);
+}
+
+/* Footer */
+footer {
+  padding: 22px 16px;
+  text-align: center;
+}
+
+/* Dark mode for the new parts */
+body.dark .card {
+  background: #1c2034;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+body.dark .section-head h2 {
+  background: linear-gradient(90deg, #a5b4fc, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.dark .fb-stat strong {
+  color: #c4b5fd;
+}
+
+/* Phone and small tablet layout */
+@media (max-width: 700px) {
+  .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .course-grid .thumb {
+    height: 110px;
+  }
+  .course-body {
+    padding: 10px 12px 14px;
+  }
+  .course-body h3 {
+    font-size: 0.95rem;
+  }
+  .fb-grid {
+    grid-template-columns: 1fr;
+  }
+  .fb-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .auth-card {
+    padding: 16px;
+  }
+}
+
+/* People who turn off motion in their device settings get fewer animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Animation used by the section headings */
+@keyframes pzFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ---------- 3D text effects ---------- */
+/* Each word keeps its letters together and gets its own 3D space */
+.fx-word {
+  display: inline-block;
+  white-space: nowrap;
+  perspective: 600px;
+}
+
+/* Each letter turns in from below, one after another */
+.fx-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  animation: fxIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+/* Section headings: solid colour, so the letters show clearly */
+.section-head h2.fx-split {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--pz-accent-2);
+}
+
+/* Hero title: letters also wave up and down after they arrive */
+.fx-hero .fx-letter {
+  animation:
+    fxIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    fxWave 3s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * 45ms),
+    calc(var(--i) * 120ms + 1.2s);
+}
+
+/* Hover: letters get a 3D extruded shadow */
+.section-head h2.fx-split:hover .fx-letter,
+.fx-hero:hover .fx-letter {
+  text-shadow:
+    0 1px 0 #c4b5fd,
+    0 2px 0 #a78bfa,
+    0 3px 0 #8b5cf6,
+    0 10px 18px rgba(30, 40, 90, 0.25);
+}
+
+/* Mouse tilt for headings */
+.fx-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+/* Number count-up (keeps its normal look) */
+.fb-stat strong.fx-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark mode */
+body.dark .section-head h2.fx-split {
+  color: #c4b5fd;
+}
+
+/* Animations */
+@keyframes fxIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fxWave {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+/* People who turn off motion in their device settings see no letter movement */
+@media (prefers-reduced-motion: reduce) {
+  .fx-letter,
+  .fx-hero .fx-letter {
+    animation: none !important;
+  }
+  .fx-tilt {
+    transition: none;
+  }
+}
+
+
+/* ---------- 3D page transitions ---------- */
+#app.pt-out,
+#app.pt-in {
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+}
+
+/* The old section turns away to the left */
+#app.pt-out {
+  animation: ptOut 0.3s ease-in forwards;
+  pointer-events: none;
+}
+
+/* The new section turns in from the right */
+#app.pt-in {
+  animation: ptIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ptOut {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: rotateY(-14deg) translateX(-50px) scale(0.96);
+  }
+}
+
+@keyframes ptIn {
+  from {
+    opacity: 0;
+    transform: rotateY(16deg) translateX(60px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* People who turn off motion in their device settings see no turn */
+@media (prefers-reduced-motion: reduce) {
+  #app.pt-out,
+  #app.pt-in {
+    animation: none;
+  }
+}
+
+/* ---------- Water pond background ---------- */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
